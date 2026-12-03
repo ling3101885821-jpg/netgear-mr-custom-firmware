@@ -1,116 +1,510 @@
-# NETGEAR MR 系列定制Openwrt与救砖｜Root、Wi-Fi 增强、3CC 载波聚合
-# NETGEAR MR Series Custom OpenWrt & Recovery | Root, Enhanced Wi-Fi & 3CC Carrier Aggregation
+# NETGEAR MR 系列定制 OpenWrt 与救砖｜Root、Wi-Fi 增强、5CC 载波聚合
 
-[中文](#中文说明) · [English](#english)
+[中文说明](#中文说明) · [English](#english) · [实机图片 / Gallery](#gallery)
+
+**MR7400 · MR7450 · MR7500 · MR6500 · MR6550 · MR6110**
 
 ## 中文说明
 
-适用型号：**MR7400、MR7450、MR7500、MR6500、MR6550、MR6110**
+### 定制 OpenWrt 与 9008 救砖
 
-### 9008 救砖与寄刷
+- 设备自带屏幕可直接操作 OpenWrt，查看载波聚合、切换锁定频段或选择 OpenClash 节点。系统已开启 ADB 和 Root 权限。
+- 🔴 固件经过两个多月的调试，主要问题已基本修复，重点改善了切换锁定频段时的稳定性。
+- MR7400、MR6500、MR6550 若开机进入 9008 模式，可使用随固件免费附送的救砖刷机软件自行恢复。
 
-- 支持 **MR7400、MR6500、MR6550** 开机进入 9008 端口的救砖服务。
-- 提供救砖、寄送刷机服务。
+### Wi-Fi 与 OpenClash
 
-### 定制 OpenWrt 系统与 Wi-Fi 增强
+| Wi-Fi 频段 | 信道带宽 | 链路速率 |
+| --- | --- | --- |
+| 5 GHz | 160 MHz | 2880 Mbps |
+| 6 GHz | 320 MHz | 5760 Mbps |
 
-- 定制 OpenWrt 系统，开启 **ADB** 和 **Root** 权限。
-- **5 GHz Wi-Fi**：开启 **160 MHz**，速率 **2880 Mbps**。
-- **6 GHz Wi-Fi**：开启 **320 MHz**，速率 **5760 Mbps**。
-- 通过独家底层修改技术，使上述定制配置在恢复出厂设置后依旧保留。
+底层配置在恢复出厂设置后仍然保留。系统集成定制 OpenClash VPN 上网插件，已进行网络优化并支持 IPv6。
 
-### 专用 OpenClash VPN 上网插件
+### 5CC 载波聚合与基带功能
 
-- 定制专用 **OpenClash VPN** 上网插件。
-- 已进行网络优化，支持 **IPv6**。
+定制固件开启 5CC 载波聚合和 PC1.5 基带功率 Mod，支持锁频、锁小区和改C。
 
-### 载波聚合与基带功能
+🔴 组合标记中，A 表示单载波，C/B 表示双载波，D 表示三载波，E 表示四载波。
 
-- 独家技术开启中国 **3CC 载波聚合**。
-- **PC1.5 基带超频功率 Mod**。
-- 支持**锁频、锁小区、改串**功能，释放设备完整性能。
+**中国移动 / 中国广电**
 
-#### 5G 组合
+```text
+n41+n28
+n41C
+n41D
+n41C+n28
+```
 
-| 运营商 | 频段组合 |
-| --- | --- |
-| 中国移动 / 中国广电 | `n41+n28` `n41+n41` `n41+n41+n41` |
-| 中国联通 / 中国电信 | `n78+n78+n78` `n78+n78+n1` `n1+n78` `n28+n78` `n78+n78` |
+**中国联通 / 中国电信**
 
-#### NSA 组合
+```text
+n78D
+n78C+n1
+n1+n78
+n28+n78
+n78C
+```
 
-- `b3-n41+n28`
-- `b1-n78c`
-- `b3-n78c`
-- `b7+b3c+n78`
+**NSA**
 
-### 各国频段组合定制
+```text
+b3-n41+n28
+b1-n78c
+b3-n78c
+b7+b3c+n78
+```
 
-支持定制各国的载波聚合频段组合，**无需额外加钱**，需要用户配合开发和测试。
+<details>
+<summary>新增组合 1（8 项）</summary>
 
-### 升级与服务说明
+```text
+n1A-n3A
+n1A-n28A
+n1A-n78A
+n1A-n78C
+n1A-n28A-n78A
+n1A-n28A-n78C
+n1A-n3A-n7A-n78A
+n1A-n28A-n78A-n78A
+```
 
-- 系统升级可能导致上述配置被还原，因此交付时会关闭升级功能。
-- 支持远程刷机。
-- **不接有网络锁的设备。**
+</details>
 
-### 联系方式
+<details>
+<summary>新增组合 2（6 项）</summary>
 
-E-mail：[1458296507@qq.com](mailto:1458296507@qq.com)
+```text
+n3A-n28A
+n3A-n78A
+n3A-n78C
+n3A-n28A-n78A
+n3A-n28A-n78C
+n3A-n7A-n28A-n78A
+```
 
----
+</details>
+
+<details>
+<summary>新增组合 3（9 项）</summary>
+
+```text
+n28A-n78A
+n28A-n78C
+n28A-n78A-n78A
+n41A-n78A
+n8A-n41A
+n5A-n78A
+n66A-n78A
+n40A-n78A
+n40A-n78A-n78A
+```
+
+</details>
+
+<details>
+<summary>新增组合 4（9 项）</summary>
+
+```text
+B3A-B1A
+B3C-B1A
+B3A-B3A-B1A
+B3A-B3A-B1A-B1A
+B3C-B1A-B1A
+B1C
+B3C
+B1A-B1A
+B3A-B3A
+```
+
+</details>
+
+<details>
+<summary>新增组合 5（7 项）</summary>
+
+```text
+B8A-B3A-B1A
+B5A-B3A-B1A
+B28A-B3A-B1A
+B28A-B3C-B1A
+B28A-B8A-B3A-B1A
+B20A-B3A-B1A
+B20A-B3C-B1A
+```
+
+</details>
+
+<details>
+<summary>新增组合 6（9 项）</summary>
+
+```text
+B7A-B3A-B1A
+B7C-B3C-B1A
+B38C
+B38A-B3A-B1A
+B38A-B3C-B1A
+B40C
+B40A-B3A-B1A
+B40C-B3A-B1A
+B40A-B8A-B3A-B1A
+```
+
+</details>
+
+<details>
+<summary>新增组合 7（29 项）</summary>
+
+```text
+B41C
+B41D
+B41E
+B41A-B41A
+B41A-B41A-B41A
+B41C-B41A
+B41C-B41A-B41A
+B41C-B41C
+B41D-B41A
+B41D-B41C
+B41A-B1A
+B41A-B3A
+B41A-B3A-B1A
+B41A-B3C
+B41A-B8A
+B41A-B20A
+B41A-B28A
+B41A-B28A-B3A
+B41A-B8A-B3A-B1A
+B41C-B1A
+B41C-B3A
+B41C-B3A-B1A
+B41C-B3C
+B41C-B8A
+B41C-B28A
+B41D-B1A
+B41D-B3A
+B41D-B3A-B1A
+B41D-B8A
+```
+
+</details>
+
+<details>
+<summary>新增组合 8（12 项）</summary>
+
+```text
+B40D
+B40E
+B40A-B40A
+B40C-B40A
+B40C-B40C
+B40A-B3C
+B40C-B3C
+B40C-B3C-B1A
+B40D-B3A
+B40D-B28A
+B40D-B28A-B3A
+B40E-B3A
+```
+
+</details>
+
+<details>
+<summary>新增组合 9（13 项）</summary>
+
+```text
+B28C
+B38A-B28A-B3A
+B38A-B28A-B3C
+B38A-B8A-B3C
+B38A-B8A-B3C-B1A
+B5B
+B5A-B5A
+B5A-B3C
+B5A-B3C-B1A
+B5A-B3A-B3A-B1A
+B7B
+B7C-B3A-B3A-B1A
+B8A-B3A-B3A-B1A
+```
+
+</details>
+
+### 定制与刷机服务
+
+- 🔴 可按所在国家和运营商定制载波聚合频段组合，无需额外付费，需要配合开发和测试。
+- 固件升级可能还原定制配置，交付时会关闭升级功能。
+- 🔴 提供远程刷机服务，仅接受无网络锁设备。
+- 联系邮箱 [ling3101885821@gmail.com](mailto:ling3101885821@gmail.com)
 
 ## English
 
-Supported models: **MR7400, MR7450, MR7500, MR6500, MR6550, and MR6110**
+**NETGEAR MR Series Custom OpenWrt and Recovery | Root, Enhanced Wi-Fi and 5CC Carrier Aggregation**
 
-### 9008 Recovery & Mail-in Flashing
+### Custom OpenWrt and 9008 recovery
 
-- Recovery services for **MR7400, MR6500, and MR6550** devices that boot into 9008 mode.
-- Device recovery and mail-in flashing services are available.
+- Use the built-in screen to view carrier aggregation, change the band lock or select an OpenClash node. ADB and root access are enabled.
+- 🔴 The firmware was refined over more than two months. Most known issues have been fixed, with particular attention to stability when switching locked bands.
+- If an MR7400, MR6500 or MR6550 boots into 9008 mode, you can recover it yourself using the recovery flashing software included with the firmware at no extra charge.
 
-### Custom OpenWrt System & Enhanced Wi-Fi
+### Wi-Fi and OpenClash
 
-- Custom OpenWrt system with **ADB** and **root access** enabled.
-- **5 GHz Wi-Fi:** enable **160 MHz** bandwidth, with a rate of **2880 Mbps**.
-- **6 GHz Wi-Fi:** enable **320 MHz** bandwidth, with a rate of **5760 Mbps**.
-- Exclusive low-level modifications preserve these custom settings even after a factory reset.
+| Wi-Fi band | Channel width | Link rate |
+| --- | --- | --- |
+| 5 GHz | 160 MHz | 2880 Mbps |
+| 6 GHz | 320 MHz | 5760 Mbps |
 
-### Dedicated OpenClash VPN Plugin
+The low-level settings survive a factory reset. The firmware includes a custom OpenClash VPN plugin with network optimizations and IPv6 support.
 
-- A custom **OpenClash VPN** plugin for internet connectivity.
-- Network optimizations with **IPv6** support.
+### 5CC carrier aggregation and modem features
 
-### Carrier Aggregation & Baseband Features
+The firmware enables 5CC carrier aggregation and a PC1.5 modem power mod. It supports band locking, cell locking and the “改C” feature.
 
-- Exclusive modifications enable **3CC carrier aggregation for Chinese networks**.
-- **PC1.5 baseband overclocking / power mod**.
-- **Band locking, cell locking, and device identifier modification** to unlock the device's full capabilities.
+🔴 In the combinations below, A denotes one carrier, C/B two, D three and E four.
 
-#### 5G Combinations
+**China Mobile / China Broadnet**
 
-| Carrier | Band combinations |
-| --- | --- |
-| China Mobile / China Broadnet | `n41+n28` `n41+n41` `n41+n41+n41` |
-| China Unicom / China Telecom | `n78+n78+n78` `n78+n78+n1` `n1+n78` `n28+n78` `n78+n78` |
+```text
+n41+n28
+n41C
+n41D
+n41C+n28
+```
 
-#### NSA Combinations
+**China Unicom / China Telecom**
 
-- `b3-n41+n28`
-- `b1-n78c`
-- `b3-n78c`
-- `b7+b3c+n78`
+```text
+n78D
+n78C+n1
+n1+n78
+n28+n78
+n78C
+```
 
-### Custom Band Combinations for Other Countries
+**NSA**
 
-Country-specific carrier aggregation combinations can be customized **at no additional charge**. User participation in development and testing is required.
+```text
+b3-n41+n28
+b1-n78c
+b3-n78c
+b7+b3c+n78
+```
 
-### Updates & Service Conditions
+<details>
+<summary>Additional combinations · Group 1（8 entries）</summary>
 
-- System updates may revert these configurations, so the update function will be disabled before delivery.
-- Remote flashing is available.
-- **Network-locked devices are not accepted.**
+```text
+n1A-n3A
+n1A-n28A
+n1A-n78A
+n1A-n78C
+n1A-n28A-n78A
+n1A-n28A-n78C
+n1A-n3A-n7A-n78A
+n1A-n28A-n78A-n78A
+```
 
-### Contact
+</details>
 
-E-mail: [1458296507@qq.com](mailto:1458296507@qq.com)
+<details>
+<summary>Additional combinations · Group 2（6 entries）</summary>
+
+```text
+n3A-n28A
+n3A-n78A
+n3A-n78C
+n3A-n28A-n78A
+n3A-n28A-n78C
+n3A-n7A-n28A-n78A
+```
+
+</details>
+
+<details>
+<summary>Additional combinations · Group 3（9 entries）</summary>
+
+```text
+n28A-n78A
+n28A-n78C
+n28A-n78A-n78A
+n41A-n78A
+n8A-n41A
+n5A-n78A
+n66A-n78A
+n40A-n78A
+n40A-n78A-n78A
+```
+
+</details>
+
+<details>
+<summary>Additional combinations · Group 4（9 entries）</summary>
+
+```text
+B3A-B1A
+B3C-B1A
+B3A-B3A-B1A
+B3A-B3A-B1A-B1A
+B3C-B1A-B1A
+B1C
+B3C
+B1A-B1A
+B3A-B3A
+```
+
+</details>
+
+<details>
+<summary>Additional combinations · Group 5（7 entries）</summary>
+
+```text
+B8A-B3A-B1A
+B5A-B3A-B1A
+B28A-B3A-B1A
+B28A-B3C-B1A
+B28A-B8A-B3A-B1A
+B20A-B3A-B1A
+B20A-B3C-B1A
+```
+
+</details>
+
+<details>
+<summary>Additional combinations · Group 6（9 entries）</summary>
+
+```text
+B7A-B3A-B1A
+B7C-B3C-B1A
+B38C
+B38A-B3A-B1A
+B38A-B3C-B1A
+B40C
+B40A-B3A-B1A
+B40C-B3A-B1A
+B40A-B8A-B3A-B1A
+```
+
+</details>
+
+<details>
+<summary>Additional combinations · Group 7（29 entries）</summary>
+
+```text
+B41C
+B41D
+B41E
+B41A-B41A
+B41A-B41A-B41A
+B41C-B41A
+B41C-B41A-B41A
+B41C-B41C
+B41D-B41A
+B41D-B41C
+B41A-B1A
+B41A-B3A
+B41A-B3A-B1A
+B41A-B3C
+B41A-B8A
+B41A-B20A
+B41A-B28A
+B41A-B28A-B3A
+B41A-B8A-B3A-B1A
+B41C-B1A
+B41C-B3A
+B41C-B3A-B1A
+B41C-B3C
+B41C-B8A
+B41C-B28A
+B41D-B1A
+B41D-B3A
+B41D-B3A-B1A
+B41D-B8A
+```
+
+</details>
+
+<details>
+<summary>Additional combinations · Group 8（12 entries）</summary>
+
+```text
+B40D
+B40E
+B40A-B40A
+B40C-B40A
+B40C-B40C
+B40A-B3C
+B40C-B3C
+B40C-B3C-B1A
+B40D-B3A
+B40D-B28A
+B40D-B28A-B3A
+B40E-B3A
+```
+
+</details>
+
+<details>
+<summary>Additional combinations · Group 9（13 entries）</summary>
+
+```text
+B28C
+B38A-B28A-B3A
+B38A-B28A-B3C
+B38A-B8A-B3C
+B38A-B8A-B3C-B1A
+B5B
+B5A-B5A
+B5A-B3C
+B5A-B3C-B1A
+B5A-B3A-B3A-B1A
+B7B
+B7C-B3A-B3A-B1A
+B8A-B3A-B3A-B1A
+```
+
+</details>
+
+### Customization and flashing services
+
+- 🔴 Carrier aggregation combinations can be customized for your country and operator at no extra charge. Your help with development and testing is required.
+- Firmware updates can revert the custom settings, so updates are disabled before delivery.
+- 🔴 Remote flashing is available for devices without a network lock.
+- Email [ling3101885821@gmail.com](mailto:ling3101885821@gmail.com)
+
+<a id="gallery"></a>
+
+## MR7400 实机图片 / Gallery
+
+**MR7400 自带屏幕上的 OpenWrt 主菜单**  
+OpenWrt home screen on the MR7400
+
+![MR7400 自带屏幕上的 OpenWrt 主菜单 / OpenWrt home screen on the MR7400](images/device-home.jpg)
+
+**在设备屏幕上选择 OpenClash 节点并查看延迟**  
+OpenClash node selection and latency on the device
+
+![在设备屏幕上选择 OpenClash 节点并查看延迟 / OpenClash node selection and latency on the device](images/device-openclash.jpg)
+
+**状态总览显示 n78+n78 聚合和 160 MHz Wi-Fi 带宽**  
+Status overview showing n78+n78 aggregation and 160 MHz Wi-Fi
+
+![状态总览显示 n78+n78 聚合和 160 MHz Wi-Fi 带宽 / Status overview showing n78+n78 aggregation and 160 MHz Wi-Fi](images/status.jpg)
+
+**OpenClash 运行状态与代理模式**  
+OpenClash status and proxy modes
+
+![OpenClash 运行状态与代理模式 / OpenClash status and proxy modes](images/openclash.png)
+
+**两路 n78 下行载波各配置 100 MHz，合计 200 MHz**  
+Two n78 downlink carriers configured at 100 MHz each, 200 MHz in total
+
+![两路 n78 下行载波各配置 100 MHz，合计 200 MHz / Two n78 downlink carriers configured at 100 MHz each, 200 MHz in total](images/aggregation.jpg)
+
+**LTE、5G NSA 和 5G SA 频段锁定界面**  
+Band selection for LTE, 5G NSA and 5G SA
+
+![LTE、5G NSA 和 5G SA 频段锁定界面 / Band selection for LTE, 5G NSA and 5G SA](images/band-lock.jpg)
+
+**PC1.5 发射功率设置，界面显示等级标称功率 29 dBm**  
+PC1.5 transmit power settings showing a nominal class rating of 29 dBm
+
+![PC1.5 发射功率设置，界面显示等级标称功率 29 dBm / PC1.5 transmit power settings showing a nominal class rating of 29 dBm](images/power-class.jpg)
