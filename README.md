@@ -25,6 +25,8 @@
 
 定制固件开启 5CC 载波聚合和 PC1.5 基带功率 Mod，支持锁频、锁小区和改C。
 
+**PC1.5 发射功率**　开启后，设备会向基站申请 PC1.5 功率等级。所在国家的网络和当前基站都支持时，设备才能使用该等级。按本固件的适配说明，在中国网络上只能使用 26 dBm，29 dBm 的请求会被拒绝。此时开启 PC1.5 无法提高发射功率，还可能影响连接表现。
+
 🔴 组合标记中，A 表示单载波，C/B 表示双载波，D 表示三载波，E 表示四载波。
 
 **中国移动 / 中国广电**
@@ -45,6 +47,8 @@ n1+n78
 n28+n78
 n78C
 ```
+
+**俄罗斯 4G LTE**　新增俄罗斯 4G 全频段的 5CC 载波聚合支持。
 
 **NSA**
 
@@ -231,9 +235,12 @@ B8A-B3A-B3A-B1A
 
 ### 定制与刷机服务
 
-- 🔴 可按所在国家和运营商定制载波聚合频段组合，无需额外付费，需要配合开发和测试。
-- 固件升级可能还原定制配置，交付时会关闭升级功能。
-- 🔴 提供远程刷机服务，仅接受无网络锁设备。
+- 🔴 **MR6 系列仅支持寄刷。** MR6500、MR6550、MR6110 需寄送设备，不单独提供固件。
+- 🔴 **MR7400 和 MR7500 开启 n79 频段**仅支持寄刷，价格为每台人民币 3000 元。
+- 其他支持远程刷机的机型可远程办理。有网络锁的设备需要寄刷。
+- **固件买断价为人民币 299 元**，包含售后支持和后续版本更新。固件为虚拟商品，交付后不接受任何理由的退款。如遇固件问题，请通过下方邮箱反馈，我会协助修复。固件仅向付费用户提供。
+- 🔴 可免费为不同国家和运营商定制载波聚合组合，需要你配合开发和测试。如果当地网络无法聚合，请提供国家、运营商及所需频段组合，我会新增适配。
+- OTA 升级可能还原定制配置，交付时会关闭 OTA 升级功能。
 - 联系邮箱 [ling3101885821@gmail.com](mailto:ling3101885821@gmail.com)
 
 ## English
@@ -259,6 +266,8 @@ The low-level settings survive a factory reset. The firmware includes a custom O
 
 The firmware enables 5CC carrier aggregation and a PC1.5 modem power mod. It supports band locking, cell locking and the “改C” feature.
 
+**PC1.5 transmit power.** When enabled, the modem requests power class 1.5 from the base station. Both the network in the country of use and the serving base station must support that class. According to the compatibility notes for this firmware, networks in China allow 26 dBm and reject the 29 dBm request. In that case, enabling PC1.5 offers no power gain and may degrade the connection.
+
 🔴 In the combinations below, A denotes one carrier, C/B two, D three and E four.
 
 **China Mobile / China Broadnet**
@@ -279,6 +288,8 @@ n1+n78
 n28+n78
 n78C
 ```
+
+**Russia (4G LTE).** The firmware now supports five-carrier aggregation (5CC) across Russian LTE bands.
 
 **NSA**
 
@@ -465,9 +476,12 @@ B8A-B3A-B3A-B1A
 
 ### Customization and flashing services
 
-- 🔴 Carrier aggregation combinations can be customized for your country and operator at no extra charge. Your help with development and testing is required.
-- Firmware updates can revert the custom settings, so updates are disabled before delivery.
-- 🔴 Remote flashing is available for devices without a network lock.
+- 🔴 **The MR6 series is mail-in only.** For the MR6500, MR6550 and MR6110, send in the device for flashing. Standalone firmware is unavailable for these models.
+- 🔴 **Enabling band n79 on an MR7400 or MR7500** is a mail-in service priced at CNY 3,000 per device.
+- Remote flashing is available for other eligible models. Carrier-locked devices require mail-in service.
+- **Standalone firmware costs CNY 299** and includes after-sales support and future updates. All digital firmware sales are final upon delivery. If you encounter a firmware bug, email me so I can help fix it. Firmware is available to paying customers only.
+- 🔴 Custom carrier aggregation combinations are available at no extra charge with your help testing them. If aggregation does not work on your network, send me your country, operator and required band combination so I can add support.
+- Over-the-air (OTA) updates can revert these settings, so OTA updates are disabled before delivery.
 - Email [ling3101885821@gmail.com](mailto:ling3101885821@gmail.com)
 
 <a id="gallery"></a>
