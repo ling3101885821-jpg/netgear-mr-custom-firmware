@@ -48,7 +48,7 @@ n28+n78
 n78C
 ```
 
-**俄罗斯 4G LTE**　新增俄罗斯 4G 全频段的 5CC 载波聚合支持。
+**俄罗斯 4G LTE**　新增俄罗斯 4G 全频段的 5CC 载波聚合支持。 MR6110 在 YOTA 网络上的配置见[图 8](#russia-lte-5cc)。
 
 **NSA**
 
@@ -289,7 +289,7 @@ n28+n78
 n78C
 ```
 
-**Russia (4G LTE).** The firmware now supports five-carrier aggregation (5CC) across Russian LTE bands.
+**Russia (4G LTE).** The firmware now supports five-carrier aggregation (5CC) across Russian LTE bands. See [Figure 8](#russia-lte-5cc) for the MR6110 configuration on YOTA.
 
 **NSA**
 
@@ -486,7 +486,7 @@ B8A-B3A-B3A-B1A
 
 <a id="gallery"></a>
 
-## MR7400 实机图片 / Gallery
+## MR 系列实机图片 / MR Series Gallery
 
 **MR7400 自带屏幕上的 OpenWrt 主菜单**  
 OpenWrt home screen on the MR7400
@@ -522,3 +522,13 @@ Band selection for LTE, 5G NSA and 5G SA
 PC1.5 transmit power settings showing a nominal class rating of 29 dBm
 
 ![PC1.5 发射功率设置，界面显示等级标称功率 29 dBm / PC1.5 transmit power settings showing a nominal class rating of 29 dBm](images/power-class.jpg)
+
+<a id="russia-lte-5cc"></a>
+
+### 图 8 / Figure 8 · MR6110 · YOTA · 4G LTE 5CC
+
+截图显示 MR6110 已连接俄罗斯 YOTA 网络。配置的五个载波为 `B7+B7+B3+B1+B3`，总配置带宽为 85 MHz。截图时有 1 个载波处于活动状态。
+
+The MR6110 is connected to YOTA in Russia. The five configured carriers are `B7+B7+B3+B1+B3`, with a total configured bandwidth of 85 MHz. One carrier was active when the screenshot was taken.
+
+![MR6110 俄罗斯 YOTA 4G 五载波配置 / MR6110 five-carrier LTE configuration on YOTA in Russia](images/mr6110-yota-lte-5cc.jpg)
